@@ -1,0 +1,34 @@
+{
+  "window_minutes": 60,
+  "providers": {
+    "example": {
+      "actor": "example[bot]",
+      "settings": "default"
+    }
+  },
+  "scenarios": {
+    "old-worker": {
+      "base": "1111111111111111111111111111111111111111",
+      "head": "2222222222222222222222222222222222222222",
+      "title": "Switch worker queue",
+      "body": "Worker consumes the original queue.",
+      "expected": [
+        "worker-routing"
+      ]
+    },
+    "updated-worker": {
+      "base": "1111111111111111111111111111111111111111",
+      "head": "2222222222222222222222222222222222222222",
+      "title": "Switch worker queue",
+      "body": "Worker consumes the updated queue.",
+      "expected": []
+    }
+  },
+  "pairs": [
+    [
+      "old-worker",
+      "updated-worker",
+      "worker-routing"
+    ]
+  ]
+}
