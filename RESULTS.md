@@ -48,4 +48,4 @@ The local probe produced eight pending jobs in Elm without the subscription and 
 - [CodeRabbit queue finding](https://github.com/shresth-review-lab/report-service-b/pull/8#discussion_r4759094368)
 - [CodeRabbit matched condition](https://github.com/shresth-review-lab/report-service-b/pull/9)
 
-Held-out Qwen agreement remains unmeasured. A local Lambda smoke test passed. The live AWS deployment receipt remains outstanding.
+A local Lambda smoke test passed. The live AWS deployment receipt remains outstanding.
