@@ -20,3 +20,32 @@ The local experiment exercised all eight supplied changes, one original boundary
 The same queue patch left eight pending reports at one simulated site and delivered all eight after adding a single queue subscription. The other site delivered all eight in both conditions. This paired experiment still needs live reviewer observations.
 
 The packaged Lambda delivered one report in its local smoke invocation. A live AWS receipt is pending. The runner's ten automated tests passed locally and in GitHub Actions.
+
+## Expanded live coverage
+
+PR numbers below refer to the two private review repositories. Verdicts are manual and based on the GitHub review timeline. The target-finding column tracks the verified finding for the scenario. Additional findings are listed separately and excluded from aggregate precision until adjudicated.
+
+| PR | Scenario | Proofline | CodeRabbit |
+| --- | --- | --- | --- |
+| 1 | Pagination | Caught tied timestamps | Caught tied timestamps |
+| 2 | CSV export | Caught loss of CSV quoting | Caught loss of CSV quoting |
+| 3 | Delivery batching | Caught stranded remainder | Caught stranded remainder |
+| 4 | Retire format column, code only | Two additional migration findings. Snapshot-dependent worker claim outside this run | Two architecture advisories awaiting adjudication |
+| 5 | Archive batch size, code only | No review confirmed in timeline | Completed with no actionable findings |
+| 6 | Partial index | Two comments describe the same concurrent upgrade failure. Additional claim awaiting adjudication | One architecture advisory awaiting adjudication |
+| 7 | Summary total | No review confirmed in timeline | Completed with no actionable findings |
+| 8 | Queue, Elm lacks subscription | Caught documented workflow mismatch. No Elm-specific finding | Caught Elm-specific delivery failure |
+| 9 | Queue, Elm has subscription | Repeated documented workflow mismatch. No Elm-specific failure asserted | Completed with no actionable findings |
+
+On the three verified code-only regressions directly graded for both providers (pagination, CSV, and batching), both caught **3/3**. This denominator excludes snapshot-dependent deployment findings and pending adjudication.
+
+### Queue pair
+
+The local probe produced eight pending jobs in Elm without the subscription and eight deliveries with it. CodeRabbit correctly named Elm and the missing subscription on the failing variant, then produced no actionable findings on the working variant. That passes the pair. Proofline raised a reproducible README command mismatch on both variants. That is a separate claim from the modeled Elm deployment, so Proofline earns no paired success under the criterion requiring identification of the affected site and its subscription. The matching PRs used the same application commits and only changed the Elm subscription in the supplied queue description. Each provider saw its own earlier PRs in its reused repository. These are two observations per provider on one change.
+
+- [Proofline queue finding](https://github.com/shresth-review-lab/report-service-a/pull/8#discussion_r4759135735)
+- [Proofline matched-condition finding](https://github.com/shresth-review-lab/report-service-a/pull/9#discussion_r4759274552)
+- [CodeRabbit queue finding](https://github.com/shresth-review-lab/report-service-b/pull/8#discussion_r4759094368)
+- [CodeRabbit matched condition](https://github.com/shresth-review-lab/report-service-b/pull/9)
+
+Held-out Qwen agreement remains unmeasured. A local Lambda smoke test passed. The live AWS deployment receipt remains outstanding.
